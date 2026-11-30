@@ -2,12 +2,21 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: example-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   ingressClassName: nginx
   rules:
     - host: myservice.info
       http:
         paths:
+          - path: /v2
+            pathType: Prefix
+            backend:
+              service:
+                name: myservice-v2
+                port:
+                  number: 8080
           - path: /
             pathType: Prefix
             backend:
